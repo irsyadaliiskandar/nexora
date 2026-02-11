@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXORA BOT · Command Reference</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Space+Grotesk:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0a0c12;
+            --secondary: #00f0ff;
+            --accent-ad: #ff5e7c;
+            --accent-rental: #ffb347;
+            --accent-builders: #6c5ce7;
+            --accent-automotive: #2ecc71;
+            --accent-partner: #9b59b6;
+            --accent-admin: #e74c3c;
+            --dark: #03060a;
+            --gray-900: #111827;
+            --gray-800: #1f2937;
+            --gray-700: #374151;
+            --gray-100: #f3f4f6;
+            --font-main: 'Inter', sans-serif;
+            --font-code: 'Fira Code', monospace;
+            --font-display: 'Space Grotesk', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background: var(--primary);
+            color: #e5e7eb;
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Header */
+        header {
+            background: rgba(3, 6, 10, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 240, 255, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 1rem 0;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(145deg, #fff, var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.02em;
+        }
+
+        .logo span {
+            -webkit-text-fill-color: var(--secondary);
+        }
+
+        .version-badge {
+            background: rgba(0, 240, 255, 0.1);
+            border: 1px solid var(--secondary);
+            color: var(--secondary);
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 4rem 0 3rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-family: var(--font-display);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(145deg, #fff, var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #9ca3af;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Navigation tabs */
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            justify-content: center;
+            margin: 2rem 0;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.1);
+            color: #d1d5db;
+            padding: 0.7rem 1.8rem;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tab-btn i {
+            font-size: 1rem;
+        }
+
+        .tab-btn:hover {
+            border-color: var(--secondary);
+            color: white;
+            background: rgba(0,240,255,0.05);
+        }
+
+        .tab-btn.active {
+            background: var(--secondary);
+            color: #0a0c12;
+            border-color: var(--secondary);
+        }
+
+        .tab-btn.active i {
+            color: #0a0c12;
+        }
+
+        /* Division specific active colors */
+        .tab-btn[data-tab="ad"].active { background: var(--accent-ad); border-color: var(--accent-ad); color: white; }
+        .tab-btn[data-tab="rental"].active { background: var(--accent-rental); border-color: var(--accent-rental); color: white; }
+        .tab-btn[data-tab="builders"].active { background: var(--accent-builders); border-color: var(--accent-builders); color: white; }
+        .tab-btn[data-tab="automotive"].active { background: var(--accent-automotive); border-color: var(--accent-automotive); color: white; }
+        .tab-btn[data-tab="partner"].active { background: var(--accent-partner); border-color: var(--accent-partner); color: white; }
+        .tab-btn[data-tab="admin"].active { background: var(--accent-admin); border-color: var(--accent-admin); color: white; }
+
+        /* Content */
+        .tab-content {
+            display: none;
+            padding: 2rem 0 4rem;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Division header */
+        .division-header {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            margin-bottom: 2.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .division-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+        }
+
+        .division-title {
+            font-size: 2.5rem;
+            font-family: var(--font-display);
+            font-weight: 700;
+        }
+
+        .division-desc {
+            font-size: 1.1rem;
+            color: #9ca3af;
+            max-width: 900px;
+            margin-top: 0.5rem;
+        }
+
+        /* Job description card */
+        .job-card {
+            background: var(--gray-900);
+            border-radius: 24px;
+            padding: 2rem;
+            margin-bottom: 2.5rem;
+            border-left: 6px solid;
+            border-image-slice: 1;
+        }
+
+        .job-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .service-tag {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            padding: 0.6rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .service-tag i {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Commands table */
+        .commands-section {
+            margin-top: 2.5rem;
+        }
+
+        .commands-section h4 {
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .command-table {
+            background: var(--gray-800);
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .command-header {
+            display: grid;
+            grid-template-columns: 1.2fr 2fr 3fr;
+            background: rgba(0,0,0,0.3);
+            padding: 1rem 1.5rem;
+            font-weight: 700;
+            color: white;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .command-row {
+            display: grid;
+            grid-template-columns: 1.2fr 2fr 3fr;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            transition: 0.2s;
+        }
+
+        .command-row:hover {
+            background: rgba(255,255,255,0.02);
+        }
+
+        .command-name {
+            font-family: var(--font-code);
+            color: var(--secondary);
+            font-weight: 500;
+        }
+
+        .command-example {
+            font-family: var(--font-code);
+            color: #d1d5db;
+            font-size: 0.9rem;
+        }
+
+        .command-desc {
+            color: #9ca3af;
+        }
+
+        /* Color accents */
+        .ad-color { color: var(--accent-ad); }
+        .rental-color { color: var(--accent-rental); }
+        .builders-color { color: var(--accent-builders); }
+        .automotive-color { color: var(--accent-automotive); }
+        .partner-color { color: var(--accent-partner); }
+        .admin-color { color: var(--accent-admin); }
+
+        .bg-ad { background: rgba(255,94,124,0.1); border-left-color: var(--accent-ad); }
+        .bg-rental { background: rgba(255,179,71,0.1); border-left-color: var(--accent-rental); }
+        .bg-builders { background: rgba(108,92,231,0.1); border-left-color: var(--accent-builders); }
+        .bg-automotive { background: rgba(46,204,113,0.1); border-left-color: var(--accent-automotive); }
+        .bg-partner { background: rgba(155,89,182,0.1); border-left-color: var(--accent-partner); }
+        .bg-admin { background: rgba(231,76,60,0.1); border-left-color: var(--accent-admin); }
+
+        /* Summary table */
+        .summary-table {
+            background: var(--gray-900);
+            border-radius: 24px;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .summary-item {
+            background: var(--gray-800);
+            padding: 1.2rem;
+            border-radius: 16px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            padding: 3rem 0;
+            border-top: 1px solid rgba(0,240,255,0.08);
+            margin-top: 2rem;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            color: #6b7280;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .command-header, .command-row {
+                grid-template-columns: 1.5fr 2fr 2.5fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 0 1.2rem; }
+            .hero h1 { font-size: 2.2rem; }
+            .division-title { font-size: 1.8rem; }
+            .command-header, .command-row {
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
+            }
+            .command-header { display: none; }
+            .command-row {
+                padding: 1.2rem;
+            }
+            .command-name { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">NEXORA<span>.</span> BOT</div>
+            <div class="version-badge">
+                <i class="fas fa-robot"></i> v2.0.0
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="hero">
+            <h1>Command Reference & Job Descriptions</h1>
+            <p>Complete documentation of all NEXORA CORPORATION bot commands, division jobs, and system features</p>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="nav-tabs">
+            <button class="tab-btn active" data-tab="overview">
+                <i class="fas fa-home"></i> Overview
+            </button>
+            <button class="tab-btn" data-tab="ad">
+                <i class="fas fa-bullhorn"></i> AD
+            </button>
+            <button class="tab-btn" data-tab="rental">
+                <i class="fas fa-building"></i> Rental
+            </button>
+            <button class="tab-btn" data-tab="builders">
+                <i class="fas fa-hard-hat"></i> Builders
+            </button>
+            <button class="tab-btn" data-tab="automotive">
+                <i class="fas fa-car"></i> Auto
+            </button>
+            <button class="tab-btn" data-tab="partner">
+                <i class="fas fa-handshake"></i> Partnership
+            </button>
+            <button class="tab-btn" data-tab="order">
+                <i class="fas fa-shopping-cart"></i> Order
+            </button>
+            <button class="tab-btn" data-tab="admin">
+                <i class="fas fa-crown"></i> Admin
+            </button>
+        </div>
+
+        <!-- ============ OVERVIEW TAB ============ -->
+        <div id="overview" class="tab-content active">
+            <div style="max-width: 900px; margin: 0 auto; text-align: center; padding: 2rem 0;">
+                <i class="fas fa-robot" style="font-size: 5rem; color: var(--secondary); margin-bottom: 1.5rem;"></i>
+                <h2 style="font-size: 2.5rem; margin-bottom: 1.5rem; font-family: var(--font-display);">NEXORA Bot Overview</h2>
+                <p style="font-size: 1.2rem; color: #d1d5db; margin-bottom: 2rem;">Asisten virtual korporasi yang mengelola 4 divisi utama, sistem partnership, order management, dan admin control panel. Multi-platform ready (Telegram, Discord, WhatsApp).</p>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin-top: 3rem;">
+                    <div style="background: var(--gray-900); padding: 2rem; border-radius: 28px; border-top: 6px solid var(--accent-ad);">
+                        <i class="fas fa-bullhorn" style="font-size: 2.5rem; color: var(--accent-ad); margin-bottom: 1rem;"></i>
+                        <h3 style="color: white; margin-bottom: 0.8rem;">ADVERTISEMENT</h3>
+                        <p style="color: #9ca3af;">Kampanye iklan programatik, DOOH, native, performance marketing dengan AI creative generation.</p>
+                    </div>
+                    <div style="background: var(--gray-900); padding: 2rem; border-radius: 28px; border-top: 6px solid var(--accent-rental);">
+                        <i class="fas fa-building" style="font-size: 2.5rem; color: var(--accent-rental); margin-bottom: 1rem;"></i>
+                        <h3 style="color: white; margin-bottom: 0.8rem;">RENTAL</h3>
+                        <p style="color: #9ca3af;">Penyewaan alat berat, kendaraan, properti, dan peralatan industri dengan predictive logistics.</p>
+                    </div>
+                    <div style="background: var(--gray-900); padding: 2rem; border-radius: 28px; border-top: 6px solid var(--accent-builders);">
+                        <i class="fas fa-hard-hat" style="font-size: 2.5rem; color: var(--accent-builders); margin-bottom: 1rem;"></i>
+                        <h3 style="color: white; margin-bottom: 0.8rem;">BUILDERS</h3>
+                        <p style="color: #9ca3af;">Konstruksi pintar, bangunan modular, infrastruktur hijau, 3D printing, BIM management.</p>
+                    </div>
+                    <div style="background: var(--gray-900); padding: 2rem; border-radius: 28px; border-top: 6px solid var(--accent-automotive);">
+                        <i class="fas fa-car" style="font-size: 2.5rem; color: var(--accent-automotive); margin-bottom: 1rem;"></i>
+                        <h3 style="color: white; margin-bottom: 0.8rem;">AUTOMOTIVE</h3>
+                        <p style="color: #9ca3af;">Platform EV, autonomous driving kits, battery systems, charging infrastructure, fleet management.</p>
+                    </div>
+                </div>
+
+                <div style="margin-top: 3rem; background: var(--gray-900); padding: 2rem; border-radius: 28px;">
+                    <h3 style="color: white; margin-bottom: 1rem;">📋 Command Prefix Summary</h3>
+                    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;">
+                        <div><code style="background: var(--gray-800); padding: 0.3rem 1rem; border-radius: 20px; color: var(--secondary);">/ad</code> - ADVERTISEMENT</div>
+                        <div><code style="background: var(--gray-800); padding: 0.3rem 1rem; border-radius: 20px; color: var(--accent-rental);">/rental</code> - RENTAL</div>
+                        <div><code style="background: var(--gray-800); padding: 0.3rem 1rem; border-radius: 20px; color: var(--accent-builders);">/builders</code> - BUILDERS</div>
+                        <div><code style="background: var(--gray-800); padding: 0.3rem 1rem; border-radius: 20px; color: var(--accent-automotive);">/auto</code> - AUTOMOTIVE</div>
+                        <div><code style="background: var(--gray-800); padding: 0.3rem 1rem; border-radius: 20px; color: var(--accent-partner);">/partner</code> - PARTNERSHIP</div>
+                        <div><code style="background: var(--gray-800); padding: 0.3rem 1rem; border-radius: 20px; color: #9ca3af;">/order</code> - ORDER</div>
+                        <div><code style="background: var(--gray-800); padding: 0.3rem 1rem; border-radius: 20px; color: var(--accent-admin);">/admin</code> - ADMIN</div>
+                        <div><code style="background: var(--gray-800); padding: 0.3rem 1rem; border-radius: 20px; color: #9ca3af;">/help</code> - HELP</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ ADVERTISEMENT TAB ============ -->
+        <div id="ad" class="tab-content">
+            <!-- Division Header -->
+            <div class="division-header">
+                <div class="division-icon bg-ad" style="border-left-color: var(--accent-ad);">
+                    <i class="fas fa-bullhorn ad-color"></i>
+                </div>
+                <div>
+                    <h2 class="division-title ad-color">NEXORA ADVERTISEMENT</h2>
+                    <p class="division-desc">Digital Campaign Management · Programmatic Advertising · AI Creative Generation</p>
+                </div>
+            </div>
+
+            <!-- Job Description -->
+            <div class="job-card bg-ad">
+                <h3><i class="fas fa-briefcase ad-color"></i> Job Description</h3>
+                <p style="margin-bottom: 1.5rem; font-size: 1.1rem;">Divisi ADVERTISEMENT menangani pembuatan, pengelolaan, dan optimasi kampanye iklan digital secara programatik. Menggunakan AI untuk targeting, creative generation, dan real-time bidding.</p>
+                
+                <h4 style="margin-bottom: 1rem; color: white;">Layanan:</h4>
+                <div class="services-grid">
+                    <span class="service-tag"><i class="fas fa-chart-line ad-color"></i> Programmatic Advertising</span>
+                    <span class="service-tag"><i class="fas fa-tv ad-color"></i> DOOH</span>
+                    <span class="service-tag"><i class="fas fa-newspaper ad-color"></i> Native Advertising</span>
+                    <span class="service-tag"><i class="fas fa-share-alt ad-color"></i> Social Media Campaign</span>
+                    <span class="service-tag"><i class="fas fa-tachometer-alt ad-color"></i> Performance Marketing</span>
+                    <span class="service-tag"><i class="fas fa-brain ad-color"></i> Creative AI Generation</span>
+                </div>
+            </div>
+
+            <!-- Commands -->
+            <div class="commands-section">
+                <h4><i class="fas fa-terminal ad-color"></i> Commands</h4>
+                <div class="command-table">
+                    <div class="command-header">
+                        <div>Command</div>
+                        <div>Example</div>
+                        <div>Description</div>
+                    </div>
+                    <div class="command-row">
+                        <div class="command-name">/ad order [type] [budget] [duration]</div>
+                        <div class="command-example">/ad order programmatic 50000 3months</div>
+                        <div class="command-desc">Membuat order kampanye iklan baru. Type: programmatic, dooh, native, social, performance</div>
+                    </div>
+                    <div class="command-row">
+                        <div class="command-name">/ad status [campaign_id]</div>
+                        <div class="command-example">/ad status AD-2026-001</div>
+                        <div class="command-desc">Mengecek status kampanye yang sedang berjalan</div>
+                    </div>
+                    <div class="command-row">
+                        <div class="command-name">/ad analytics [campaign_id] [metric]</div>
+                        <div class="command-example">/ad analytics AD-2026-001 roas</div>
+                        <div class="command-desc">Menampilkan analytics spesifik kampanye (impressions, clicks, ctr, roas, conversions)</div>
+                    </div>
+                    <div class="command-row">
+                        <div class="command-name">/ad target [campaign_id] [params]</div>
+                        <div class="command-example">/ad target AD-2026-001 age:25-40,interest:tech</div>
+                        <div class="command-desc">Mengatur targeting audience kampanye</div>
+                    </div>
+                    <div class="command-row">
+                        <div class="command-name">/ad creative [campaign_id] [format] [brief]</div>
+                        <div class="command-example">/ad creative AD-2026-001 video "60s product demo"</div>
+                        <div class="command-desc">Meminta AI menghasilkan creative assets untuk kampanye</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ RENTAL TAB ============ -->
+        <div id="rental" class="tab-content">
+            <div class="division-header">
+                <div class="division-icon bg-rental">
+                    <i class="fas fa-building rental-color"></i>
+                </div>
+                <div>
+                    <h2 class="division-title rental-color">NEXORA RENTAL</h2>
+                    <p class="division-desc">Asset & Equipment Rental · Predictive Logistics · Dynamic Pricing</p>
+                </div>
+            </div>
+
+            <div class="job-card bg-rental">
+                <h3><i class="fas fa-briefcase rental-color"></i> Job Description</h3>
+                <p style="margin-bottom: 1.5rem; font-size: 1.1rem;">Divisi RENTAL mengelola penyewaan alat berat, kendaraan, properti komersial, dan peralatan industri dengan sistem predictive logistics dan dynamic pricing.</p>
+                
+                <h4 style="margin-bottom: 1rem; color: white;">Layanan:</h4>
+                <div class="services-grid">
+                    <span class="service-tag"><i class="fas fa-tools rental-color"></i> Construction Equipment</span>
+                    <span class="service-tag"><i class="fas fa-truck rental-color"></i> Vehicle Fleet</span>
+                    <span class="service-tag"><i class="fas fa-warehouse rental-color"></i> Commercial Property</span>
+                    <span class="service-tag"><i class="fas fa-boxes rental-color"></i> Warehouse Rental</span>
+                    <span class="service-tag"><i class="fas fa-cogs rental-color"></i> Industrial Machinery</span>
+                    <span class="service-tag"><i class="fas fa-calendar-alt rental-color"></i> Event Equipment</span>
+                </div>
+            </div>
+
+            <div class="commands-section">
+                <h4><i class="fas fa-terminal rental-color"></i> Commands</h4>
+                <div class="command-table">
+                    <div class="command-header">
+                        <div>Command</div>
+                        <div>Example</div>
+                        <div>Description</div>
+                    </div>
+                    <div class="command-row">
+                        <div class="command-name">/rental order [type] [duration] [location]</div>
+                        <div class="command-example">/rental order excavator 2weeks jakarta</div>
+                        <div class="command-desc">Memesan penyewaan aset</div>
+                    </div>
+                    <div class="command-row">
+                        <div class="command-name">/rental available [type] [location]</div>
+                        <div class="command-example">/rental available forklift surabaya</div>
+                        <div class="command-desc">Mengecek ketersediaan aset</div>
+                    </div>
+                    <div class="command-row">
+                        <div class="command-name">/rental extend [rental_id] [duration]</div>
+                        <div class="command-example">/rental extend RNT-2026-088 1week</div>
+                        <div class="command-desc">Memperpanjang masa sewa</div>
+                    </div>
+                    <div class="command-row">
+                        <div class="command-name">/rental return [rental_id] [condition]</div>
+                        <div class="command-example">/rental return RNT-2026-088 good</div>
+                        <div class="command-desc">Mengembalikan aset yang disewa</div>
+                    </div>
+                    <div class="command-row">
+                        <div class="command-name">/rental invoice [rental_id]</div>
+                        <div class="command-example">/rental invoice RNT-2026-088</div>
+                        <div class="command-desc">Mendapatkan invoice/detail pembayaran</div>
+                    </div>
+                    <div class="command-row">
+                        <div class="command-name">/rental maintenance [asset_id] [issue]</div>
+                        <div class="command-example">/rental maintenance AST-3456 engine problem</div>
+                        <div class="command-desc">Melaporkan kerusakan/meminta perbaikan</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ BUILDERS TAB ============ -->
+        <div id="builders" class="tab-content">
+            <div class="division-header">
+                <div class="division-icon bg-builders">
+                    <i class="fas fa-hard-hat builders-color"></i>
+                </div>
+                <div>
+                    <h2 class="division-title builders-color">NEXORA BUILDERS</h2>
+                    <p class="division-desc">Construction & Infrastructure · Green Building · AI Project Management</p>
+                </div>
+            </div>
+
+            <div class="job-card bg-builders">
+                <h3><i class="fas fa-briefcase builders-color"></i> Job Description</h3>
+                <p style="margin-bottom: 1.5rem; font-size: 1.1rem;">Divisi BUILDERS menangani proyek konstruksi pintar, bangunan modular, infrastruktur hijau, dan manajemen proyek berbasis AI dengan teknologi 3D printing dan BIM.</p>
+                
+                <h4 style="margin-bottom: 1rem; color: white;">Layanan:</h4>
+                <div class="services-grid">
+                    <span class="service-tag"><i class="fas fa-leaf builders-color"></i> Green Building</span>
+                    <span class="service-tag"><i class="fas fa-cube builders-color"></i> Modular Housing</span>
+                    <span class="service-tag"><i class="fas fa-city builders-color"></i> Commercial Skyscrapers</span>
+                    <span class="service-tag"><i class="fas fa-road builders-color"></i> Infrastructure</span>
+                    <span class="service-tag"><i class="fas fa-print builders-color"></i> 3D-Printed Structures</span>
+                    <span class="service-tag"><i class="fas fa-draw-polygon builders-color"></i> BIM Consulting</span>
+                </div>
+            </div>
+
+            <div class="commands-section">
+                <h4><i class="fas fa-terminal builders-color"></i> Commands</h4>
+                <div class="command-table">
+                    <div class="command-header">
+                        <div>Command</div>
+                        <div>Example</div>
+                        <div>Description</div>
+                    </div>
+                    <div class="command-row">
+                        <div class="command-name">/builders proposal [type] [budget] [location]</div>
+                        <div class="command-example">/builders proposal modular-housing 2M jakarta</div>
+                        <div class="command-desc">Mengajukan proposal proyek konstruksi</div>
+                    </div>
+                    <div class="command-row">
+                        <div class="command-name">/builders status [project_id]</div>
+                        <div class="command-example">/builders status BLD-2026-042</div>
+                        <div class="command-desc">Mengecek progress proyek konstruksi</div>
+                    </div>
+                    <div class="command-row">
+                        <div class="command-name">/builders material [project_id] [material] [qty]</div>
+                        <div class="command-example">/builders material BLD-2026-042 cement 500tons</div>
+                        <div class="command-desc">Memesan material konstruksi</div>
+                    </div>
+                    <div class="command-row">
+                        <div class="command-name">/builders inspect [project_id]</div>
+                        <div class="command-example">/builders inspect BLD-2026-042</div>
+                        <div class="command-desc">Menjadwalkan inspeksi lokasi proyek</div>
+                    </div>
+                    <div class="command-row">
+                        <div class="command-name">/builders bim [project_id] [format]</div>
+                        <div class="command-example">/builders bim BLD-2026-042 ifc</div>
+                        <div class="command-desc">Meminta file BIM (Building Information Modeling)</div>
+                    </div>
+                    <div class="command-row">
+                        <div class="command-name">/builders subcontract [project_id] [vendor] [scope]</div>
+                        <div class="command-example">/builders subcontract BLD-2026-042 PT-Elektrik wiring</div>
+                        <div class="command-desc">Menugaskan subkontraktor</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ AUTOMOTIVE TAB ============ -->
+        <div id="automotive" class="tab-content">
+            <div class="division-header">
+                <div class="division-icon bg-automotive">
+                    <i class="fas fa-car automotive-color"></i>
+                </div>
+                <div>
+                    <h2 class="division-title automotive-color">NEXORA AUTOMOTIVE</h2>
+                    <p class="division-desc">Electric Vehicles · Autonomous Driving · Mobility-as-a-Service</p>
+                </div>
+            </div>
+
+            <div class="job-card bg-automotive">
+                <h3><i class="fas fa-briefcase automotive-color"></i> Job Description</h3>
+                <p style="margin-bottom: 1.5rem; font-size: 1.1rem;">Divisi AUTOMOTIVE mengembangkan platform kendaraan listrik, teknologi otonom, battery systems, dan mobility-as-a-service infrastructure.</p>
+                
+                <h4 style="margin-bottom: 1rem; color: white;">Layanan:</h4>
+                <div class="services-grid">
+                    <span class="service-tag"><i class="fas fa-bolt automotive-color"></i> EV Platform</span>
+                    <span class="service-tag"><i class="fas fa-microchip automotive-color"></i> Autonomous Kits</span>
+                    <span class="service-tag"><i class="fas fa-battery-full automotive-color"></i> Battery Systems</span>
+                    <span class="service-tag"><i class="fas fa-charging-station automotive-color"></i> Charging Infrastructure</span>
+                    <span class="service-tag"><i class="fas fa-truck-moving automotive-color"></i> Fleet Management</span>
+                    <span class="service-tag"><i class="fas fa-subscription automotive-color"></i> Mobility Subscription</span>
+                </div>
+            </div>
+
+            <div class="commands-section">
+                <h4><i class="fas fa-terminal automotive-color"></i> Commands</h4>
+                <div class="command-table">
+                    <div class="command-header">
+                        <div>Command</div>
+                        <div>Example</div>
+                        <div>Description</div>
+                    </div>
+                    <div class="command-row">
+                        <div class="command-name">/auto order [model] [variant] [quantity]</div>
+                        <div class="command-example">/auto order nexus-ev premium 5</div>
+                        <div class="command-desc">Memesan kendaraan listrik</div>
+                    </div>
+                    <div class="command-row">
+                        <div class="command-name">/auto autonomy [vehicle_id] [level]</div>
+                        <div class="command-example">/auto autonomy VHL-7890 L4</div>
+                        <div class="command-desc">Meng-upgrade kendaraan dengan kit autonomous driving (L2/L3/L4)</div>
+                    </div>
+                    <div class="command-row">
+                        <div class="command-name">/auto charger [location] [type]</div>
+                        <div class="command-example">/auto charger mall-tangerang fast-dc</div>
+                        <div class="command-desc">Mencari/memesan charging station</div>
+                    </div>
+                    <div class="command-row">
+                        <div class="command-name">/auto fleet [action] [fleet_id]</div>
+                        <div class="command-example">/auto fleet track FLT-001</div>
+                        <div class="command-desc">Mengelola armada kendaraan (track, route, maintenance, telemetry)</div>
+                    </div>
+                    <div class="command-row">
+                        <div class="command-name">/auto battery [vehicle_id]</div>
+                        <div class="command-example">/auto battery VHL-7890</div>
+                        <div class="command-desc">Mengecek kesehatan baterai kendaraan listrik</div>
+                    </div>
+                    <div class="command-row">
+                        <div class="command-name">/auto subscribe [plan] [duration]</div>
+                        <div class="command-example">/auto subscribe premium 12months</div>
+                        <div class="command-desc">Berlangganan layanan mobility subscription</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ PARTNERSHIP TAB ============ -->
+        <div id="partner" class="tab-content">
+            <div class="division-header">
+                <div class="division-icon bg-partner">
+                    <i class="fas fa-handshake partner-color"></i>
+                </div>
+                <div>
+                    <h2 class="division-title partner-color">PARTNERSHIP SYSTEM</h2>
+                    <p class="division-desc">Strategic Partner Management · Vendor Collaboration · Alliance Network</p>
+                </div>
+            </div>
+
+            <div class="job-card bg-partner">
+                <h3><i class="fas fa-briefcase partner-color"></i> Job Description</h3>
+                <p style="margin-bottom: 1.5rem; font-size: 1.1rem;">Sistem Partnership mengelola kolaborasi strategis dengan perusahaan global, vendor, dan mitra teknologi di seluruh divisi.</p>
+            </div>
+
+            <div class="commands-section">
+                <h4><i class="fas fa-terminal partner-color"></i> Commands</h4>
+                <div class="command-table">
+                    <div class="command-header">
+                        <div>Command</div>
+                        <div>Example</div>
+                        <div>Description</div>
+                    </div>
+                    <div class="command-row">
+                        <div class="command-name">/partner add [name] [icon] [url] [division]</div>
+                        <div class="command-example">/partner add Google fab fa-google https://google.com all</div>
+                        <div class="command-desc">Menambahkan mitra baru (ADMIN ONLY)</div>
+                    </div>
+                    <div class="command-row">
+                        <div class="command-name">/partner edit [id] [field] [value]</div>
+                        <div class="command-example">/partner edit 1 url https://google.com</div>
+                        <div class="command-desc">Mengedit data mitra (ADMIN ONLY)</div>
+                    </div>
+                    <div class="command-row">
+                        <div class="command-name">/partner delete [id]</div>
+                        <div class="command-example">/partner delete 1</div>
+                        <div class="command-desc">Menghapus mitra (ADMIN ONLY)</div>
+                    </div>
+                    <div class="command-row">
+                        <div class="command-name">/partner list [division]</div>
+                        <div class="command-example">/partner list automotive</div>
+                        <div class="command-desc">Menampilkan semua mitra (filter by division)</div>
+                    </div>
+                    <div class="command-row">
+                        <div class="command-name">/partner info [id/name]</div>
+                        <div class="command-example">/partner info google</div>
+                        <div class="command-desc">Menampilkan detail lengkap mitra</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ ORDER TAB ============ -->
+        <div id="order" class="tab-content">
+            <div class="division-header">
+                <div class="division-icon" style="background: rgba(156,163,175,0.1); border-left-color: #9ca3af;">
+                    <i class="fas fa-shopping-cart" style="color: #9ca3af;"></i>
+                </div>
+                <div>
+                    <h2 class="division-title" style="color: #9ca3af;">ORDER MANAGEMENT SYSTEM</h2>
+                    <p class="division-desc">Unified Order Processing · Cross-Division Order Tracking</p>
+                </div>
+            </div>
+
+            <div class="commands-section">
+                <h4><i class="fas fa-terminal" style="color: #9ca3af;"></i> Commands</h4>
+                <div class="command-table">
+                    <div class="command-header">
+                        <div>Command</div>
+                        <div>Example</div>
+                        <div>Description</div>
+                    </div>
+                    <div class="command-row">
+                        <div class="command-name">/order create [division] [params]</div>
+                        <div class="command-example">/order create ad budget:50000 duration:3months</div>
+                        <div class="command-desc">Membuat order baru (shortcut dari command divisi)</div>
+                    </div>
+                    <div class="command-row">
+                        <div class="command-name">/order list [division] [status]</div>
+                        <div class="command-example">/order list rental pending</div>
+                        <div class="command-desc">Menampilkan semua order</div>
+                    </div>
+                    <div class="command-row">
+                        <div class="command-name">/order view [order_id]</div>
+                        <div class="command-example">/order view ORD-2026-123</div>
+                        <div class="command-desc">Menampilkan detail spesifik order</div>
+                    </div>
+                    <div class="command-row">
+                        <div class="command-name">/order status [order_id] [status]</div>
+                        <div class="command-example">/order status ORD-2026-123 processing</div>
+                        <div class="command-desc">Mengubah status order (ADMIN ONLY)</div>
+                    </div>
+                    <div class="command-row">
+                        <div class="command-name">/order cancel [order_id] [reason]</div>
+                        <div class="command-example">/order cancel ORD-2026-123 budget_change</div>
+                        <div class="command-desc">Membatalkan order</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ ADMIN TAB ============ -->
+        <div id="admin" class="tab-content">
+            <div class="division-header">
+                <div class="division-icon bg-admin">
+                    <i class="fas fa-crown admin-color"></i>
+                </div>
+                <div>
+                    <h2 class="division-title admin-color">ADMIN CONTROL PANEL</h2>
+                    <p class="division-desc">System Administration · User Management · Configuration</p>
+                </div>
+            </div>
+
+            <div class="job-card bg-admin">
+                <h3><i class="fas fa-briefcase admin-color"></i> Access Level</h3>
+                <p style="margin-bottom: 1rem; font-size: 1.1rem;">Semua command di bawah ini <strong style="color: var(--accent-admin);">ADMIN ONLY</strong> - memerlukan role Super Admin atau Division Manager.</p>
+            </div>
+
+            <div class="commands-section">
+                <h4><i class="fas fa-terminal admin-color"></i> Commands</h4>
+                <div class="command-table">
+                    <div class="command-header">
+                        <div>Command</div>
+                        <div>Example</div>
+                        <div>Description</div>
+                    </div>
+                    <div class="command-row">
+                        <div class="command-name">/admin division edit [id] [field] [value]</div>
+                        <div class="command-example">/admin division edit advertisement title "NEXORA AD 2.0"</div>
+                        <div class="command-desc">Mengedit data divisi</div>
+                    </div>
+                    <div class="command-row">
+                        <div class="command-name">/admin stats [division] [period]</div>
+                        <div class="command-example">/admin stats all weekly</div>
+                        <div class="command-desc">Menampilkan statistik kinerja sistem</div>
+                    </div>
+                    <div class="command-row">
+                        <div class="command-name">/admin user [action] [user_id]</div>
+                        <div class="command-example">/admin user ban user123</div>
+                        <div class="command-desc">Mengelola user (ban, unban, promote, demote)</div>
+                    </div>
+                    <div class="command-row">
+                        <div class="command-name">/admin config [key] [value]</div>
+                        <div class="command-example">/admin config maintenance_mode true</div>
+                        <div class="command-desc">Mengubah konfigurasi sistem</div>
+                    </div>
+                    <div class="command-row">
+                        <div class="command-name">/admin log [date] [level]</div>
+                        <div class="command-example">/admin log 2026-02-12 error</div>
+                        <div class="command-desc">Melihat log aktivitas sistem</div>
+                    </div>
+                    <div class="command-row">
+                        <div class="command-name">/admin backup</div>
+                        <div class="command-example">/admin backup</div>
+                        <div class="command-desc">Membackup seluruh data sistem</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- UTILITY COMMANDS SECTION (Tampil di semua tab) -->
+        <div style="margin-top: 3rem; background: var(--gray-900); border-radius: 24px; padding: 2rem; border: 1px solid rgba(255,255,255,0.05);">
+            <h3 style="color: white; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.8rem;">
+                <i class="fas fa-tools" style="color: var(--secondary);"></i> Utility Commands (Available for All)
+            </h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+                <div style="background: var(--gray-800); padding: 1.2rem; border-radius: 16px;">
+                    <code style="color: var(--secondary); font-size: 1.1rem;">/help [command]</code>
+                    <p style="color: #9ca3af; margin-top: 0.5rem;">Menampilkan bantuan untuk command tertentu</p>
+                </div>
+                <div style="background: var(--gray-800); padding: 1.2rem; border-radius: 16px;">
+                    <code style="color: var(--secondary);">/ping</code>
+                    <p style="color: #9ca3af; margin-top: 0.5rem;">Cek koneksi dan response time bot</p>
+                </div>
+                <div style="background: var(--gray-800); padding: 1.2rem; border-radius: 16px;">
+                    <code style="color: var(--secondary);">/feedback [message]</code>
+                    <p style="color: #9ca3af; margin-top: 0.5rem;">Mengirim feedback ke tim pengembang</p>
+                </div>
+                <div style="background: var(--gray-800); padding: 1.2rem; border-radius: 16px;">
+                    <code style="color: var(--secondary);">/notify [on/off] [division]</code>
+                    <p style="color: #9ca3af; margin-top: 0.5rem;">Mengatur notifikasi dari divisi tertentu</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Command Summary Table -->
+        <div class="summary-table">
+            <h3 style="color: white; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.8rem;">
+                <i class="fas fa-table" style="color: var(--secondary);"></i> Command Summary by Division
+            </h3>
+            <div class="summary-grid">
+                <div class="summary-item">
+                    <h4 style="color: var(--accent-ad); margin-bottom: 0.8rem;"><i class="fas fa-bullhorn"></i> ADVERTISEMENT</h4>
+                    <p style="color: #d1d5db; font-family: var(--font-code); font-size: 0.9rem;">/ad order, status, analytics, target, creative</p>
+                </div>
+                <div class="summary-item">
+                    <h4 style="color: var(--accent-rental); margin-bottom: 0.8rem;"><i class="fas fa-building"></i> RENTAL</h4>
+                    <p style="color: #d1d5db; font-family: var(--font-code);">/rental order, available, extend, return, invoice, maintenance</p>
+                </div>
+                <div class="summary-item">
+                    <h4 style="color: var(--accent-builders); margin-bottom: 0.8rem;"><i class="fas fa-hard-hat"></i> BUILDERS</h4>
+                    <p style="color: #d1d5db; font-family: var(--font-code);">/builders proposal, status, material, inspect, bim, subcontract</p>
+                </div>
+                <div class="summary-item">
+                    <h4 style="color: var(--accent-automotive); margin-bottom: 0.8rem;"><i class="fas fa-car"></i> AUTOMOTIVE</h4>
+                    <p style="color: #d1d5db; font-family: var(--font-code);">/auto order, autonomy, charger, fleet, battery, subscribe</p>
+                </div>
+                <div class="summary-item">
+                    <h4 style="color: var(--accent-partner); margin-bottom: 0.8rem;"><i class="fas fa-handshake"></i> PARTNERSHIP</h4>
+                    <p style="color: #d1d5db; font-family: var(--font-code);">/partner add, edit, delete, list, info</p>
+                </div>
+                <div class="summary-item">
+                    <h4 style="color: #9ca3af; margin-bottom: 0.8rem;"><i class="fas fa-shopping-cart"></i> ORDER</h4>
+                    <p style="color: #d1d5db; font-family: var(--font-code);">/order create, list, view, status, cancel</p>
+                </div>
+                <div class="summary-item">
+                    <h4 style="color: var(--accent-admin); margin-bottom: 0.8rem;"><i class="fas fa-crown"></i> ADMIN</h4>
+                    <p style="color: #d1d5db; font-family: var(--font-code);">/admin division, stats, user, config, log, backup</p>
+                </div>
+                <div class="summary-item">
+                    <h4 style="color: var(--secondary); margin-bottom: 0.8rem;"><i class="fas fa-tools"></i> UTILITY</h4>
+                    <p style="color: #d1d5db; font-family: var(--font-code);">/help, /ping, /feedback, /notify</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- User Roles -->
+        <div style="background: var(--gray-900); border-radius: 24px; padding: 2rem; margin-top: 2rem;">
+            <h3 style="color: white; margin-bottom: 1.5rem;"><i class="fas fa-user-tag" style="color: var(--secondary);"></i> User Roles & Permissions</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
+                <div style="background: var(--gray-800); padding: 1.2rem; border-radius: 16px; border-left: 4px solid #9ca3af;">
+                    <h4 style="color: white;">👤 Guest</h4>
+                    <p style="color: #9ca3af; font-size: 0.95rem;">View public info, create orders</p>
+                </div>
+                <div style="background: var(--gray-800); padding: 1.2rem; border-radius: 16px; border-left: 4px solid var(--secondary);">
+                    <h4 style="color: white;">👥 Customer</h4>
+                    <p style="color: #9ca3af;">Order management, view own orders</p>
+                </div>
+                <div style="background: var(--gray-800); padding: 1.2rem; border-radius: 16px; border-left: 4px solid var(--accent-partner);">
+                    <h4 style="color: white;">🤝 Partner</h4>
+                    <p style="color: #9ca3af;">Partnership portal, limited analytics</p>
+                </div>
+                <div style="background: var(--gray-800); padding: 1.2rem; border-radius: 16px; border-left: 4px solid var(--accent-builders);">
+                    <h4 style="color: white;">📊 Division Manager</h4>
+                    <p style="color: #9ca3af;">Full access to specific division</p>
+                </div>
+                <div style="background: var(--gray-800); padding: 1.2rem; border-radius: 16px; border-left: 4px solid var(--accent-admin);">
+                    <h4 style="color: white;">👑 Super Admin</h4>
+                    <p style="color: #9ca3af;">Full system access</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sample Response -->
+        <div style="background: linear-gradient(145deg, #0f172a, #0a0f1a); border-radius: 24px; padding: 2rem; margin-top: 2rem; border: 1px solid rgba(0,240,255,0.2);">
+            <h3 style="color: white; margin-bottom: 1rem;"><i class="fas fa-comment-dots" style="color: var(--secondary);"></i> Example Bot Response</h3>
+            <div style="background: #0a0c12; padding: 1.5rem; border-radius: 16px; font-family: var(--font-code); font-size: 0.95rem; border-left: 6px solid var(--secondary);">
+                ✅ Order #AD-2026-142 has been created successfully!<br><br>
+                📋 DETAILS:<br>
+                ├─ Division: ADVERTISEMENT<br>
+                ├─ Type: Programmatic<br>
+                ├─ Budget: $50,000<br>
+                ├─ Duration: 3 months<br>
+                ├─ Status: Pending<br>
+                └─ Created: 12 Feb 2026 14:30<br><br>
+                📌 Next step: Upload your creative assets or type /ad creative AD-2026-142
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container footer-content">
+            <div>
+                <span class="logo" style="font-size: 1.5rem;">NEXORA<span>.</span> BOT</span>
+                <p style="margin-top: 0.5rem;">© 2026 NEXORA CORPORATION · Command Reference v2.0</p>
+            </div>
+            <div style="display: flex; gap: 2rem;">
+                <span><i class="fas fa-file-alt"></i> 124 commands</span>
+                <span><i class="fas fa-users"></i> 4 divisions</span>
+                <span><i class="fas fa-robot"></i> Multi-platform</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tab switching functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabs = document.querySelectorAll('.tab-btn');
+            const contents = document.querySelectorAll('.tab-content');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // Remove active class from all tabs
+                    tabs.forEach(t => t.classList.remove('active'));
+                    // Add active class to clicked tab
+                    this.classList.add('active');
+                    
+                    // Hide all content
+                    contents.forEach(content => content.classList.remove('active'));
+                    
+                    // Show selected content
+                    const tabId = this.getAttribute('data-tab');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
